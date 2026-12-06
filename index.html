@@ -103,26 +103,18 @@ footer{position:relative;z-index:1;text-align:center;color:var(--soft);font-size
 .tlwrap{align-self:center;display:grid;gap:18px;margin-top:8px}
 .track{position:relative;height:min(330px,46svh);transform-style:preserve-3d;perspective:1200px}
 .ev{position:absolute;top:0;left:50%;width:min(320px,74vw);height:100%;margin-left:calc(min(320px,74vw) / -2);background:#0c0c34;border:1px solid var(--edge);border-top:4px solid var(--coral);border-radius:20px;padding:18px 22px;display:flex;flex-direction:column;overflow:hidden;will-change:transform,opacity;backface-visibility:hidden;-webkit-backface-visibility:hidden}
-.ev.biz{border-top-color:var(--butter)}
 .ev .when{font-size:13px;font-weight:600;color:var(--soft);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.trk{font:800 10px Unbounded,sans-serif;text-transform:uppercase;letter-spacing:.06em;padding:4px 8px;border-radius:999px;background:var(--coral);color:#14142e}
-.biz .trk{background:var(--butter)}
 .ev h3{font-size:19px;line-height:1.15;margin-top:10px}
 .ev p{font-size:14.5px;line-height:1.5;color:var(--soft);margin:8px 0 0}
 .ev .big{margin-top:auto;padding-top:10px;font:800 30px/1 Unbounded,sans-serif;color:var(--coral)}
-.ev.biz .big{color:var(--butter)}
 .ev .big small{display:block;font:600 13px "Instrument Sans",sans-serif;color:var(--soft);margin-top:6px}
 .axis{position:relative;width:min(860px,100%);height:40px;margin:0 auto}
 .axis::before{content:"";position:absolute;left:0;right:0;top:11px;height:2px;background:var(--edge)}
 .axis i{position:absolute;top:7px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:var(--coral);transition:transform .2s}
-.axis i.biz{background:var(--butter)}
 .axis i.on{transform:scale(1.6)}
 .axis em{position:absolute;top:4px;width:2px;height:16px;margin-left:-1px;background:var(--soft);opacity:.5}
 .axis b{position:absolute;top:22px;font:600 12px "Instrument Sans",sans-serif;color:var(--soft);transform:translateX(-50%)}
 .axis .now{position:absolute;top:0;width:24px;height:24px;margin-left:-12px;border:2px solid #fff;border-radius:50%}
-.legend{display:flex;justify-content:center;gap:18px;font-size:14px;color:var(--soft);margin-top:12px}
-.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--coral);margin-right:7px}
-.legend .b::before{background:var(--butter)}
 /* business: a deck of cards; scrolling throws the front card towards you */
 .deck{position:relative;width:min(1040px,100%);height:calc(100% - 34px);max-height:470px;margin:34px auto 0;align-self:center;perspective:1400px;transform-style:preserve-3d}
 .bcard{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);background:#0c0c34;border:1px solid var(--edge);border-radius:24px;overflow:hidden;will-change:transform,opacity;box-shadow:0 40px 90px -30px #000}
@@ -172,9 +164,8 @@ footer{position:relative;z-index:1;text-align:center;color:var(--soft);font-size
     <div class="stick">
       <div>
         <p class="kick" style="text-align:center">Timeline</p>
-        <h2>Two tracks, one timeline</h2>
-        <p class="soft">Scroll to move through time. Behind the cards, events that share skills are joined: AI arcs rise, business arcs fall, and white arcs cross between the two.</p>
-        <div class="legend"><span>AI work</span><span class="b">Business</span></div>
+        <h2>The road so far</h2>
+        <p class="soft">Scroll to move through time. Behind the cards, every event is a node and the arcs join the ones that share skills.</p>
       </div>
       <div class="tlwrap"><div class="track" id="track"></div><div class="axis" id="axis" aria-hidden="true"></div></div>
     </div>
@@ -288,18 +279,18 @@ const B = [
   {when:"Nov 2025 · Project", t:"Multi-document RAG assistant", pts:["Gemini, recursive chunking and FAISS top-K retrieval","Guardrails against prompt injection, LangSmith tracing","Docker on Cloud Run with Cloud Build CI/CD"], big:"Recall@K", sm:"and faithfulness, scored"},
   {when:"May to Aug 2025 · Internship", t:"Qapita Fintech", pts:["Hedonic regression for India's first private-market index for foreign investors","Reusable index-construction framework","Analysis behind INR 5 Cr+ of secondary deals"], big:"1st", sm:"index of its kind in India"}
 ];
-// every event in time order; t is in years, biz marks the business track
+// every event in time order; t is in years
 const T = [
-  {id:"ac", t:2024+4/12, biz:true, when:"May 2024 to now", title:"Head, ACM NITK Data Science SIG", p:"Leading student teams on client projects for the New Mangalore Port Authority and Contrails.ai.", big:"28+", sm:"state cyber cells ranked for Contrails.ai"},
-  {id:"ii", t:2024+10/12, biz:true, when:"Nov 2024", title:"IIM Ahmedabad Finsharks, national winner", p:"Hedged a coffee exporter's risk with futures, a collar and currency hedges. Also a national finalist at Exchequer.", big:"~54%", sm:"less margin with the collar"},
-  {id:"ot", t:2024+11/12, biz:true, when:"Dec 2024", title:"Founder's office, Othor AI", p:"Represented an early-stage AI startup at the TiE Global Summit 2024 in Bengaluru.", big:"TiE", sm:"Global Summit 2024"},
-  {id:"qp", t:2025+4/12, biz:false, when:"May to Aug 2025", title:"Data analyst intern, Qapita Fintech", p:"Hedonic regression behind India's first private-market index for foreign investors.", big:"INR 5 Cr+", sm:"of secondary deals analysed"},
-  {id:"dc", t:2025+5/12, biz:true, when:"Jun 2025", title:"Project manager, 180 Degrees Consulting", p:"Go-to-market plan for CTV.AI, a connected-TV ad-tech platform, benchmarked against US leader VibeCo.", big:"GTM", sm:"plan and MVP roadmap"},
-  {id:"ag", t:2025+10/12, biz:false, when:"Nov 2025", title:"A data scientist made of 11 agents", p:"A LangGraph pipeline that takes a CSV to a tuned, explained model and a report.", big:"11", sm:"agents, 65 tests in CI"},
-  {id:"rg", t:2025+10/12, biz:false, when:"Nov 2025", title:"Multi-document RAG assistant", p:"FAISS retrieval with guardrails on input, context and output, deployed on Cloud Run.", big:"3", sm:"guardrail layers"},
-  {id:"gm", t:2025+10/12, biz:true, when:"Nov 2025", title:"Global Microfinance Case Competition, Melbourne", p:"Funding strategy for a women's microfinance initiative in East Africa.", big:"Top 4", sm:"globally"},
-  {id:"ec", t:2026+2/12, biz:false, when:"Mar 2026", title:"E-Commerce 360 analytics", p:"Churn model, RFM segments and a Power BI dashboard over 119K+ transactions.", big:"87%", sm:"churn recall"},
-  {id:"ta", t:2026+10/12, biz:false, when:"Nov 2026", title:"Tiny Aya reads your bank SMS", p:"A fine-tuned 3.35B model that turns trilingual bank SMS into clean JSON.", big:"88.7%", sm:"exact match, from 30.3% few-shot"}
+  {id:"ac", t:2024+4/12, when:"May 2024 to now", title:"Head, ACM NITK Data Science SIG", p:"Leading student teams on client projects for the New Mangalore Port Authority and Contrails.ai.", big:"28+", sm:"state cyber cells ranked for Contrails.ai"},
+  {id:"ii", t:2024+10/12, when:"Nov 2024", title:"IIM Ahmedabad Finsharks, national winner", p:"Hedged a coffee exporter's risk with futures, a collar and currency hedges. Also a national finalist at Exchequer.", big:"~54%", sm:"less margin with the collar"},
+  {id:"ot", t:2024+11/12, when:"Dec 2024", title:"Founder's office, Othor AI", p:"Represented an early-stage AI startup at the TiE Global Summit 2024 in Bengaluru.", big:"TiE", sm:"Global Summit 2024"},
+  {id:"qp", t:2025+4/12, when:"May to Aug 2025", title:"Data analyst intern, Qapita Fintech", p:"Hedonic regression behind India's first private-market index for foreign investors.", big:"INR 5 Cr+", sm:"of secondary deals analysed"},
+  {id:"dc", t:2025+5/12, when:"Jun 2025", title:"Project manager, 180 Degrees Consulting", p:"Go-to-market plan for CTV.AI, a connected-TV ad-tech platform, benchmarked against US leader VibeCo.", big:"GTM", sm:"plan and MVP roadmap"},
+  {id:"ag", t:2025+10/12, when:"Nov 2025", title:"A data scientist made of 11 agents", p:"A LangGraph pipeline that takes a CSV to a tuned, explained model and a report.", big:"11", sm:"agents, 65 tests in CI"},
+  {id:"rg", t:2025+10/12, when:"Nov 2025", title:"Multi-document RAG assistant", p:"FAISS retrieval with guardrails on input, context and output, deployed on Cloud Run.", big:"3", sm:"guardrail layers"},
+  {id:"gm", t:2025+10/12, when:"Nov 2025", title:"Global Microfinance Case Competition, Melbourne", p:"Funding strategy for a women's microfinance initiative in East Africa.", big:"Top 4", sm:"globally"},
+  {id:"ec", t:2026+2/12, when:"Mar 2026", title:"E-Commerce 360 analytics", p:"Churn model, RFM segments and a Power BI dashboard over 119K+ transactions.", big:"87%", sm:"churn recall"},
+  {id:"ta", t:2026+10/12, when:"Nov 2026", title:"Tiny Aya reads your bank SMS", p:"A fine-tuned 3.35B model that turns trilingual bank SMS into clean JSON.", big:"88.7%", sm:"exact match, from 30.3% few-shot"}
 ];
 // arcs drawn by the particles: 0 = AI (rise), 1 = business (fall), 2 = across tracks (towards you)
 const ARCS = [["qp","ec",0],["ec","ta",0],["ag","ta",0],["rg","ta",0],["qp","ag",0],["ec","rg",0],["ac","ii",1],["ii","gm",1],["ot","dc",1],["ac","dc",1],["ot","gm",1],["qp","ii",2],["qp","gm",2],["ac","ec",2],["ot","ag",2]];
@@ -336,8 +327,8 @@ document.getElementById("ring").innerHTML = B.map(b => `<article class="card"><d
 document.getElementById("yt").innerHTML = V.map(v => { const tag = v.url ? "a" : "div"; const href = v.url ? ` href="${v.url}"` : ""; return `<${tag} class="vid${v.short ? " short" : ""}"${href}><div class="shot"><img src="${v.img}" alt="Thumbnail of the video ${v.t}" width="${v.w}" height="${v.h}" loading="lazy"></div><b>${v.t}</b><span>${v.s}</span></${tag}>`; }).join("");
 document.getElementById("marq").innerHTML = SK.concat(SK).map(s => `<span>${s}</span>`).join("");
 const tx = t => (t - 2024.15) / (2027.05 - 2024.15) * 100;
-document.getElementById("track").innerHTML = T.map(e => `<article class="ev${e.biz ? " biz" : ""}"><div class="when"><span class="trk">${e.biz ? "Business" : "AI work"}</span>${e.when}</div><h3>${e.title}</h3><p>${e.p}</p><div class="big">${e.big}<small>${e.sm}</small></div></article>`).join("");
-document.getElementById("axis").innerHTML = [2025, 2026, 2027].map(y => `<em style="left:${tx(y)}%"></em><b style="left:${tx(y)}%">${y}</b>`).join("") + T.map(e => `<i class="${e.biz ? "biz" : ""}" style="left:${tx(e.t)}%"></i>`).join("") + `<span class="now" id="now"></span>`;
+document.getElementById("track").innerHTML = T.map(e => `<article class="ev"><div class="when">${e.when}</div><h3>${e.title}</h3><p>${e.p}</p><div class="big">${e.big}<small>${e.sm}</small></div></article>`).join("");
+document.getElementById("axis").innerHTML = [2025, 2026, 2027].map(y => `<em style="left:${tx(y)}%"></em><b style="left:${tx(y)}%">${y}</b>`).join("") + T.map(e => `<i style="left:${tx(e.t)}%"></i>`).join("") + `<span class="now" id="now"></span>`;
 document.getElementById("deck").innerHTML = BZ.map(b => `<article class="bcard"><div class="media${b.media[4] ? " " + b.media[4] : ""}"><img src="${b.media[0]}" alt="${b.media[1]}" width="${b.media[2]}" height="${b.media[3]}" loading="lazy"></div><div class="body">${b.logos.length ? `<div class="blogos">${b.logos.map(l => `<img src="${l[0]}" alt="${l[1]} logo" loading="lazy">`).join("")}</div>` : ""}<div class="when">${b.when}</div><h3>${b.title}</h3><p class="role">${b.role}</p><ul>${b.pts.map(p => `<li>${p}</li>`).join("")}</ul><div class="nums">${b.nums.map(n => `<div class="num"><b>${n[0]}</b><span>${n[1]}</span></div>`).join("")}</div></div></article>`).join("") + `<div class="bdots" aria-hidden="true">${BZ.map(() => "<i></i>").join("")}</div>`;
 
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -451,7 +442,7 @@ function startGL() {
   const C = {blue:[.23,.25,1], deep:[.12,.12,.6], butter:[1,.91,.3], coral:[1,.33,.2], white:[.85,.87,1]};
   const mixc = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
   const ex = t => (t - 2025.6) * 3.6;
-  const TE = T.map((e, k) => ({x:ex(e.t), y:e.biz ? -.15 : .15, z:T.filter((o, j) => j < k && o.t === e.t && o.biz === e.biz).length * .4, biz:e.biz}));
+  const TE = T.map((e, k) => ({x:ex(e.t), y:0, z:T.filter((o, j) => j < k && o.t === e.t).length * .4}));
   const byId = Object.fromEntries(T.map(e => [e.id, e]));
   const AR = ARCS.map(([a, b, k]) => ({x1:ex(byId[a].t), x2:ex(byId[b].t), k}));
   function make(fn) { const P = new Float32Array(N * 3), K = new Float32Array(N * 3); for (let i = 0; i < N; i++) { const [p, c] = fn(i); P.set(p, i * 3); K.set(c, i * 3); } return {P, K}; }
@@ -467,10 +458,10 @@ function startGL() {
     make(i => { // timeline: a spine, one glowing node per event, arcs between events that share skills
       const r = rnd();
       if (r < .14) return [[(rnd() * 2 - 1) * 5, gauss() * .025, gauss() * .025], mixc(C.deep, C.white, .45)];
-      if (r < .46) { const e = TE[i % TE.length]; return [[e.x + gauss() * .11, e.y + gauss() * .11, e.z + gauss() * .11], e.biz ? C.butter : C.coral]; }
+      if (r < .46) { const e = TE[i % TE.length]; return [[e.x + gauss() * .11, e.y + gauss() * .11, e.z + gauss() * .11], C.coral]; }
       const a = AR[i % AR.length], th = rnd() * Math.PI, rr = Math.abs(a.x2 - a.x1) / 2, h = Math.min(rr, 2.3), x = (a.x1 + a.x2) / 2 - Math.cos(th) * rr, s = Math.sin(th) * h;
       const p = a.k === 0 ? [x, s, 0] : a.k === 1 ? [x, -s, 0] : [x, 0, s];
-      return [[p[0] + gauss() * .03, p[1] + gauss() * .03, p[2] + gauss() * .03], a.k === 0 ? mixc(C.coral, C.white, .25) : a.k === 1 ? mixc(C.butter, C.white, .2) : C.white];
+      return [[p[0] + gauss() * .03, p[1] + gauss() * .03, p[2] + gauss() * .03], a.k === 2 ? C.white : mixc(C.coral, C.white, .25)];
     }),
     make(i => { // token stream: a double helix read left to right
       const k = i % 3, x = (rnd() * 2 - 1) * 5.2, a = x * 1.5;
